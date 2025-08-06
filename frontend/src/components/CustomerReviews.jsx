@@ -3,16 +3,16 @@ import Slider from "react-slick";
 
 const testimonials = [
   {
-    name: "Vishnu P",
-    text: "Very good and reliable product. Came in very nice packing. I think Waaree is one among the few companies providing direct to customer selling through their website. Would highly recommend. Only problem was a slight delivery delay from Bluedart. Bluedart kept the product in delivery location for 3 days. Otherwise all good.",
+    name: "Anjali Tomar",
+    text: "Very good and reliable product. Came in very nice packing. Wattigoenergies is one of the few companies offering direct-to-customer selling through their website. Highly recommended. Slight delivery delay from courier, but otherwise excellent.",
   },
   {
-    name: "Chandan Kumar",
-    text: "Waaree customer service is very good. We've ordered many products and received proper support, especially from Sonal Goswami. Looking forward to more discounts and deals regularly.",
+    name: "Tushar Gupta",
+    text: "Wattigoenergies customer service is amazing. We've ordered multiple products and got excellent support from the team. Hoping to see more deals and offers regularly.",
   },
   {
-    name: "Muthukumar",
-    text: "Recently I bought Waaree Solar panels and I received them in good condition without any damages or any delay. Waaree representative Miss Priya was doing great job and support on my purchase from booking to the end. I would like to thank her personally for her good work and honest updates on time. I really appreciate the whole team of Waaree. Thanks all.",
+    name: "Deepanshu Jain",
+    text: "Recently purchased solar panels from Wattigoenergies and they arrived in perfect condition without delay. The representative was professional and kept me updated throughout. Thanks to the whole Wattigoenergies team!",
   },
 ];
 

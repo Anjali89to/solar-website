@@ -1,13 +1,27 @@
 import { motion } from "framer-motion";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const HeroSection = () => {
+  const images = [
+    "https://media.istockphoto.com/id/1310384629/photo/solar-panel-cell-on-dramatic-sunset-sky-background-clean-alternative-power-energy-concept.jpg?s=612x612&w=0&k=20&c=HW8S4AbKe1fyEuu5E-XC4gwlIrUghNY6kaiS-gzDu0A=",
+    "https://hartek.com/wp-content/uploads/2024/10/Sustainability-Adani-Green-Energy-1200x900.jpg",
+  ];
+
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex === 0 ? 1 : 0));
+    }, 1000); // Change image every 1 second
+
+    return () => clearInterval(interval); // Cleanup
+  }, []);
+
   return (
     <section
-      className="relative h-[500px] md:h-[600px] bg-cover bg-center flex items-center px-4 sm:px-6"
+      className="relative h-[500px] md:h-[600px] bg-cover bg-center flex items-center px-4 sm:px-6 transition-all duration-1000"
       style={{
-        backgroundImage:
-          "url('https://media.istockphoto.com/id/1310384629/photo/solar-panel-cell-on-dramatic-sunset-sky-background-clean-alternative-power-energy-concept.jpg?s=612x612&w=0&k=20&c=HW8S4AbKe1fyEuu5E-XC4gwlIrUghNY6kaiS-gzDu0A=')",
+        backgroundImage: `url('${images[currentImageIndex]}')`,
       }}
     >
       {/* Dark Overlay */}

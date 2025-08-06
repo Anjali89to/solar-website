@@ -65,6 +65,16 @@ const Dashboard = () => {
         <Link to="/add-collection" className="block w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition text-center">Add Collection Product</Link>
         <Link to="/approve-vendors" className="block w-full bg-yellow-500 text-white py-2 rounded hover:bg-yellow-600 transition text-center">Approve Vendors</Link>
         <Link to="/admin-reply" className="block w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition text-center">Admin Replies</Link>
+        <Link to="/vendor-list" className="block w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700 transition text-center">Vendor List</Link>
+
+        {/* 👇 New User List Link */}
+<Link to="/user-list" className="block w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700 transition text-center">
+  View Users
+</Link>
+<Link to="/order-list" className="block w-full bg-pink-600 text-white py-2 rounded hover:bg-pink-700 transition text-center">
+  View Orders
+</Link>
+
       </div>
 
       {/* Main Content */}
@@ -74,28 +84,24 @@ const Dashboard = () => {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
-          {/* Traffic */}
           <div className="bg-white p-6 rounded shadow">
             <h3 className="text-sm font-semibold text-gray-500">TRAFFIC</h3>
             <p className="text-2xl font-bold">350,897</p>
             <p className="text-green-600 text-sm mt-1">↑ 3.48% Since last month</p>
           </div>
 
-          {/* New Users */}
           <div className="bg-white p-6 rounded shadow">
             <h3 className="text-sm font-semibold text-gray-500">NEW USERS</h3>
             <p className="text-2xl font-bold">2,356</p>
             <p className="text-red-600 text-sm mt-1">↓ 3.48% Since last week</p>
           </div>
 
-          {/* Sales */}
           <div className="bg-white p-6 rounded shadow">
             <h3 className="text-sm font-semibold text-gray-500">SALES</h3>
             <p className="text-2xl font-bold">924</p>
             <p className="text-orange-600 text-sm mt-1">↓ 1.10% Since yesterday</p>
           </div>
 
-          {/* Performance */}
           <div className="bg-white p-6 rounded shadow">
             <h3 className="text-sm font-semibold text-gray-500">PERFORMANCE</h3>
             <p className="text-2xl font-bold">49.65%</p>

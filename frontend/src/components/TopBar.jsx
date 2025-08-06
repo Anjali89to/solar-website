@@ -11,7 +11,7 @@ const TopBar = () => {
             href="mailto:wattigoenergies@gmail.com"
             className="hover:underline"
           >
-            info@wattigoenergies.com
+            wattigoenergies@gmail.com
           </a>
         </div>
 
@@ -19,7 +19,7 @@ const TopBar = () => {
         <div className="flex items-center justify-center gap-2 sm:block hidden">
           <i className="fas fa-phone"></i>
           <a href="tel:+012482482481" className="hover:underline">
-            +01 248 248 2481
+            +91 9821625193
           </a>
         </div>
 

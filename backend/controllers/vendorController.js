@@ -1,52 +1,70 @@
-import Vendor from '../models/Vendor.js';
-import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
-import dotenv from 'dotenv';
-dotenv.config();
+import Vendor from "../models/Vendor.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
+// Register vendor
 export const registerVendor = async (req, res) => {
-  try {
-    const { fullName, email, phone, address, state, pinCode, password } = req.body;
+  const { name, email, phone, password, address, state, city, gstNo, companyName } = req.body;
 
+  try {
     const existing = await Vendor.findOne({ email });
-    if (existing) return res.status(400).json({ error: 'Email already exists' });
+    if (existing) return res.status(400).json({ message: "Email already exists" });
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const newVendor = new Vendor({
-      fullName,
+    const vendor = await Vendor.create({
+      name,
       email,
       phone,
+      password: hashedPassword,
       address,
       state,
-      pinCode,
-      password: hashedPassword
+      city,
+      gstNo,
+      companyName
     });
 
-    await newVendor.save();
-    res.status(201).json({ message: 'Vendor registered, wait for admin approval' });
+    res.status(201).json({ message: "Vendor registered successfully", vendor });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: "Error registering vendor", error: err.message });
   }
 };
 
+// Login vendor
 export const loginVendor = async (req, res) => {
+  const { email, password } = req.body;
+
   try {
-    const { email, password } = req.body;
-
     const vendor = await Vendor.findOne({ email });
-    if (!vendor) return res.status(404).json({ error: 'Vendor not found' });
-
-    if (!vendor.isApproved)
-      return res.status(403).json({ error: 'Vendor not approved by admin yet' });
+    if (!vendor) return res.status(404).json({ message: "Vendor not found" });
 
     const isMatch = await bcrypt.compare(password, vendor.password);
-    if (!isMatch) return res.status(401).json({ error: 'Invalid password' });
+    if (!isMatch) return res.status(400).json({ message: "Invalid password" });
 
-    const token = jwt.sign({ id: vendor._id }, process.env.JWT_SECRET, { expiresIn: '1d' });
+    const token = jwt.sign({ id: vendor._id }, "secret123", { expiresIn: "1d" });
 
-    res.json({ message: 'Login successful', token });
+    res.status(200).json({ message: "Login successful", token, vendor });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ message: "Login error", error: err.message });
+  }
+};
+
+// Get all vendors (admin)
+export const getAllVendors = async (req, res) => {
+  try {
+    const vendors = await Vendor.find().sort({ createdAt: -1 });
+    res.status(200).json(vendors);
+  } catch (err) {
+    res.status(500).json({ message: "Error fetching vendors", error: err.message });
+  }
+};
+
+// Delete vendor (admin)
+export const deleteVendor = async (req, res) => {
+  try {
+    await Vendor.findByIdAndDelete(req.params.id);
+    res.status(200).json({ message: "Vendor deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Error deleting vendor", error: err.message });
   }
 };

@@ -23,7 +23,7 @@ const CallToAction = () => {
       <div className="w-full md:w-1/2 text-center md:text-left">
         <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#0B2708] leading-snug">
           Have Questions? <br className="block sm:hidden" />
-          <span className="text-[#93FF76]">Call Us</span> 800-001-658
+          <span className="text-[#93FF76]">Call Us</span> 9821625193
         </h2>
         <p className="text-gray-600 text-sm sm:text-base mt-3">
           It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.

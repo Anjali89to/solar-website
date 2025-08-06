@@ -11,7 +11,11 @@ import BestSeller from './components/BestSeller';
 import ApproveVendors from './components/ApproveVendors';
 import AdminReplyWrapper from './components/AdminReplyWrapper';
 import AddCollectionProduct from './components/AddCollectionProduct';
+import VendorList from './components/VendorList'; // ✅ Added VendorList
 import ProtectedRoute from './components/ProtectedRoute';
+import UserList from "./components/UserList"; // 👈 adjust path if needed
+import OrderList from './components/OrderList';
+
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -25,6 +29,10 @@ function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+        <Route path="/user-list" element={<UserList />} /> {/* 👈 Route added */}
+          <Route path="/order-list" element={<OrderList />} />
+
+
 
       <Route
         path="/"
@@ -95,6 +103,14 @@ function App() {
         element={
           <ProtectedRoute isAuthenticated={isAuthenticated}>
             <AddCollectionProduct />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/vendor-list"
+        element={
+          <ProtectedRoute isAuthenticated={isAuthenticated}>
+            <VendorList />
           </ProtectedRoute>
         }
       />

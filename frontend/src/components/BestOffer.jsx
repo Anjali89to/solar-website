@@ -4,20 +4,26 @@ import { FaSolarPanel, FaWind, FaBolt } from "react-icons/fa";
 const offerData = [
   {
     title: "Solar PV Systems",
-    description: "Aenean mattis mauris turpis, quis porta magna aliquam eu. Nulla consectetur.",
-    image: "https://demo.awaikenthemes.com/solor/wp-content/uploads/2024/03/service-3.jpg",
+    description:
+      "Wattigoenergies provides reliable and efficient solar PV systems tailored for every need.",
+    image:
+      "https://demo.awaikenthemes.com/solor/wp-content/uploads/2024/03/service-3.jpg",
     icon: <FaSolarPanel className="text-white text-xl md:text-2xl" />,
   },
   {
     title: "Hybrid Energy",
-    description: "Aenean mattis mauris turpis, quis porta magna aliquam eu. Nulla consectetur.",
-    image: "https://demo.awaikenthemes.com/solor/wp-content/uploads/2024/03/service-4.jpg",
+    description:
+      "Explore hybrid energy solutions with Wattigoenergies – combining solar and wind for continuous power.",
+    image:
+      "https://demo.awaikenthemes.com/solor/wp-content/uploads/2024/03/service-4.jpg",
     icon: <FaWind className="text-white text-xl md:text-2xl" />,
   },
   {
     title: "Renewable Energy",
-    description: "Aenean mattis mauris turpis, quis porta magna aliquam eu. Nulla consectetur.",
-    image: "https://demo.awaikenthemes.com/solor/wp-content/uploads/2024/03/service-5.jpg",
+    description:
+      "Wattigoenergies delivers top-notch renewable energy options to power a greener tomorrow.",
+    image:
+      "https://demo.awaikenthemes.com/solor/wp-content/uploads/2024/03/service-5.jpg",
     icon: <FaBolt className="text-white text-xl md:text-2xl" />,
   },
 ];
@@ -26,7 +32,7 @@ const BestOffer = () => {
   return (
     <section className="bg-gray-100 py-12 px-4 sm:px-6 lg:px-8">
       <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-green-900 mb-10 sm:mb-12">
-        Best Offer For Renewable Energy
+        Wattigoenergies — Best Offers for Renewable Energy
       </h2>
       <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
         {offerData.map((item, index) => (
@@ -39,14 +45,14 @@ const BestOffer = () => {
               alt={item.title}
               className="h-52 sm:h-60 md:h-64 w-full object-cover"
             />
-            <div className="absolute top-3 right-3 bg-green-400 p-2 sm:p-3 rounded-full shadow-md">
+            <div className="absolute top-3 right-3 bg-green-500 p-2 sm:p-3 rounded-full shadow-md">
               {item.icon}
             </div>
             <div className="p-4 sm:p-6 bg-white rounded-b-3xl">
-              <h3 className="text-base sm:text-lg font-semibold text-green-900 mb-2">
+              <h3 className="text-lg sm:text-xl font-semibold text-green-900 mb-2 text-center sm:text-left">
                 {item.title}
               </h3>
-              <p className="text-sm sm:text-base text-gray-600">
+              <p className="text-sm sm:text-base text-gray-600 text-center sm:text-left">
                 {item.description}
               </p>
             </div>

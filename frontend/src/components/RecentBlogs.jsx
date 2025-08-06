@@ -6,12 +6,12 @@ const blogs = [
     image: "https://cdn-icons-png.flaticon.com/512/3039/3039431.png",
   },
   {
-    title: "Your Complete Guide to Buying Solar Kits from Waaree Online",
+    title: "Your Complete Guide to Buying Solar Kits from Wattigoenergies Online",
     image: "https://cdn11.bigcommerce.com/s-unnwlv5df8/images/stencil/390x250/uploaded_images/bnpl2.jpg?t=1749459452",
   },
   {
     title: "How to Buy Products Using the ‘Buy Now, Pay Later’ Option",
-    image: "https://cdn11.bigcommerce.com/s-unnwlv5df8/images/stencil/390x250/uploaded_images/chatgpt-image-jun-25-2025-03-38-07-pm.jpg?t=1750846218",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOAXeLV4IQelmr76sM0FeB8vAdll5RFIIt_Q&s",
   },
 ];
 

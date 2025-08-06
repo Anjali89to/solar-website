@@ -1,15 +1,15 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 const vendorSchema = new mongoose.Schema({
-  fullName: String,
+  name: String,
   email: { type: String, unique: true },
   phone: String,
+  password: String,
   address: String,
   state: String,
-  pinCode: String,
-  password: String,
-  isApproved: { type: Boolean, default: false }
-});
+  city: String,
+  gstNo: String,
+  companyName: String,
+}, { timestamps: true });
 
-const Vendor = mongoose.model('Vendor', vendorSchema);
-export default Vendor;
+export default mongoose.model("Vendor", vendorSchema);

@@ -12,6 +12,10 @@ import batteryRoutes from './routes/batteryRoutes.js';
 import catinverterRoutes from './routes/catinverterRoutes.js';
 import moduleRoutes from './routes/moduleRoutes.js';
 import projectRoutes from './routes/projectRoutes.js';
+import userRoutes from "./routes/userRoutes.js";
+import checkoutRoutes from "./routes/checkoutRoutes.js";
+
+
 
 
 
@@ -43,7 +47,7 @@ app.get('/', (req, res) => {
 
 // ✅ API routes
 app.use('/api/radiant', radiantRoutes);
-app.use("/api/vendor", vendorRoutes);
+app.use("/api/vendors", vendorRoutes);
 app.use("/api/admin", adminRoutes);
 app.use('/api/inverter', inverterRoutes);
 app.use('/api/solarinverter', solarInverterRoutes);
@@ -52,6 +56,10 @@ app.use('/api/battery', batteryRoutes);
 app.use('/api/catinverter', catinverterRoutes);
 app.use('/api/module', moduleRoutes);
 app.use('/api/projects', projectRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/checkout", checkoutRoutes); 
+
+
 
 
 
